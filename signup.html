@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Sign Up - Travel Explorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your Travel Explorer account.">
+    <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f30d.png">
+    <style>
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            color: #fff; 
+            background: url('https://images.unsplash.com/photo-1465156799763-2c087c332922?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+            background-size: cover;
+        }
+        header { background: #2196f3; color: #fff; padding: 1.5em 0 1em 0; text-align: center; }
+        nav { margin-top: 1em; }
+        nav a { color: #fff; text-decoration: none; margin: 0 0.35em; font-weight: 500; font-size: 1.05em; padding: 0.22em 0.75em; border-radius: 4px; transition: color 0.2s, background 0.2s; }
+        nav a.active, nav a[aria-current="page"] { background: #fff176; color: #2196f3; box-shadow: 0 2px 8px rgba(33,150,243,0.10); }
+        nav a:hover { color: #ffd600; background: #fff; }
+        main { 
+            max-width: 400px; 
+            margin: 2em auto; 
+            border-radius: 10px; 
+            box-shadow: none; 
+            padding: 2em; 
+            background: rgba(34,34,34,0.55);
+        }
+        h1 { color: #ffd600; text-shadow: 1px 2px 8px #222; }
+        label { display: block; margin-top: 1em; margin-bottom: 0.3em; font-weight: 500; }
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%; padding: 0.7em; border-radius: 5px; border: none; margin-bottom: 1em; font-size: 1em;
+        }
+        button[type="submit"] {
+            background: #2196f3; color: #fff; border: none; padding: 0.7em 2em; border-radius: 5px; font-size: 1.1em; font-weight: bold; cursor: pointer; transition: background 0.2s;
+        }
+        button[type="submit"]:hover { background: #1976d2; }
+        .login-link { color: #ffd600; text-decoration: underline; }
+        .success-message { color: #ffd600; margin-top: 1em; }
+        @media (max-width: 500px) {
+            main { padding: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Travel Explorer</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="price-comparison.html">Price Comparison</a>
+            <a href="testimonials.html">Testimonials</a>
+            <a href="blog.html">Blog</a>
+            <a href="faq.html">FAQ</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy</a>
+            <a href="signup.html" class="active" aria-current="page">Sign Up</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Create Your Account</h1>
+        <form id="signup-form" autocomplete="off">
+            <label for="name">Full Name</label>
+            <input type="text" id="name" name="name" required>
+
+            <label for="email">Email Address</label>
+            <input type="email" id="email" name="email" required>
+
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required minlength="6">
+
+            <button type="submit">Sign Up</button>
+        </form>
+        <div id="signup-success" class="success-message" style="display:none;">
+            Thank you for signing up! Please check your email to verify your account.
+        </div>
+        <p style="margin-top:1.5em;">Already have an account? <a href="login.html" class="login-link">Log in</a></p>
+    </main>
+    <footer>
+        &copy; 2025 Travel Explorer. All rights reserved. | <a href="privacy.html">Privacy Policy</a>
+    </footer>
+    <script>
+    document.getElementById('signup-form').addEventListener('submit', function(e) {
+        e.preventDefault();
+        document.getElementById('signup-success').style.display = 'block';
+        this.reset();
+    });
+    </script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!-- Add this after the weather widget or main content in paris.html -->
+
+<!-- Visa Requirements Section -->
+<section style="margin:2em 0;">
+    <h2 style="color:#ffd600;">Visa Requirements for Paris</h2>
+    <p>
+        <strong>Schengen Visa:</strong> Most non-EU travelers need a Schengen visa to visit Paris/France. EU citizens do not need a visa. Check your country’s requirements on the official French consulate website.
+    </p>
+    <ul>
+        <li>Passport valid for at least 3 months beyond your stay</li>
+        <li>Proof of accommodation and return ticket</li>
+        <li>Travel insurance covering at least €30,000</li>
+        <li>Proof of sufficient funds</li>
+    </ul>
+    <p>
+        <a href="https://france-visas.gouv.fr/en_US/web/france-visas" target="_blank" style="color:#2196f3;text-decoration:underline;">Check official French visa requirements</a>
+    </p>
+</section>
+
+<!-- Trip Calculator Section -->
+<section style="margin:2em 0;">
+    <h2 style="color:#ffd600;">Trip Calculator</h2>
+    <form id="trip-calc-paris" style="background:rgba(34,34,34,0.07);padding:1em 1.5em;border-radius:8px;max-width:400px;">
+        <label>Estimated Budget (€): <input type="number" id="budget-paris" min="0" placeholder="e.g. 1500" style="margin-bottom:0.7em;width:100%;"></label><br>
+        <label>Distance from your city (km): <input type="number" id="distance-paris" min="0" placeholder="e.g. 800" style="margin-bottom:0.7em;width:100%;"></label><br>
+        <button type="button" onclick="calcTripParis()" style="background:#2196f3;color:#fff;padding:0.5em 1.2em;border:none;border-radius:4px;font-weight:bold;cursor:pointer;">Calculate</button>
+    </form>
+    <div id="trip-calc-result-paris" style="margin-top:1em;font-weight:bold;"></div>
+</section>
+<script>
+function calcTripParis() {
+    const budget = parseFloat(document.getElementById('budget-paris').value);
+    const distance = parseFloat(document.getElementById('distance-paris').value);
+    let result = '';
+    if (isNaN(budget) || isNaN(distance)) {
+        result = "Please enter both budget and distance.";
+    } else {
+        let advice = '';
+        if (budget < 800) advice = "Budget is quite low for Paris. Consider hostels or budget hotels.";
+        else if (budget < 1500) advice = "You can enjoy Paris on a moderate budget!";
+        else advice = "You have a great budget for a comfortable trip!";
+        result = `Your estimated budget: €${budget}<br>Distance: ${distance} km<br>${advice}`;
+    }
+    document.getElementById('trip-calc-result-paris').innerHTML = result;
+}
+</script>

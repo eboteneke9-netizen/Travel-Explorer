@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Price Comparison - Travel Explorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compare hotel and flight prices for top destinations with Travel Explorer.">
+    <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f30d.png">
+    <style>
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            color: #fff; 
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+            background-size: cover;
+        }
+        header { background: #2196f3; color: #fff; padding: 1.5em 0 1em 0; text-align: center; }
+        nav { margin-top: 1em; }
+        nav a { color: #fff; text-decoration: none; margin: 0 0.7em; font-weight: 500; font-size: 1.1em; transition: color 0.2s; padding: 0.2em 0.7em; border-radius: 4px; }
+        nav a.active, nav a[aria-current="page"] { background: #fff176; color: #2196f3; box-shadow: 0 2px 8px rgba(33,150,243,0.10); }
+        nav a:hover { color: #ffd600; background: #fff; }
+        main { 
+            max-width: 800px; 
+            margin: 2em auto; 
+            /* background removed */
+            border-radius: 10px; 
+            box-shadow: none; 
+            padding: 2em; 
+        }
+        h1, h2 { color: #ffd600; text-shadow: 1px 2px 8px #222; }
+        table { width: 100%; border-collapse: collapse; margin: 2em 0; background: rgba(34,34,34,0.45); color: #fff; }
+        th, td { padding: 1em; border-bottom: 1px solid #fff17644; }
+        th { background: rgba(33,150,243,0.7); color: #fff176; }
+        tr:last-child td { border-bottom: none; }
+        a { color: #ffd600; text-decoration: underline; }
+        footer { background: #222; color: #fff; padding: 1.5em 0; text-align: center; margin-top: 2em; font-size: 1em; }
+        footer a { color: #ffd600; }
+        main, footer, nav a { text-shadow: 1px 2px 8px #222; }
+        @media (max-width: 800px) {
+            main { padding: 1em; }
+            table, th, td { font-size: 0.98em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Travel Explorer</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="wishlist.html">Wishlist</a>
+            <a href="price-comparison.html" class="active" aria-current="page">Price Comparison</a>
+            <a href="testimonials.html">Testimonials</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Price Comparison</h1>
+        <p>Compare hotel and flight prices for top destinations and find the best deals for your next adventure!</p>
+        <table>
+            <tr>
+                <th>Destination</th>
+                <th>Hotel Price (per night)</th>
+                <th>Flight Price (from London)</th>
+                <th>Links</th>
+            </tr>
+            <tr>
+                <td>Paris</td>
+                <td>€120</td>
+                <td>€90</td>
+                <td>
+                    <a href="https://www.booking.com/city/fr/paris.html" target="_blank">Hotels</a> | 
+                    <a href="https://www.google.com/flights?hl=en#flt=/m/04jpl.PAR.2025-10-01*" target="_blank">Flights</a>
+                </td>
+            </tr>
+            <tr>
+                <td>Tokyo</td>
+                <td>€140</td>
+                <td>€550</td>
+                <td>
+                    <a href="https://www.booking.com/city/jp/tokyo.html" target="_blank">Hotels</a> | 
+                    <a href="https://www.google.com/flights?hl=en#flt=/m/04jpl.TYO.2025-10-01*" target="_blank">Flights</a>
+                </td>
+            </tr>
+            <tr>
+                <td>New York</td>
+                <td>€180</td>
+                <td>€400</td>
+                <td>
+                    <a href="https://www.booking.com/city/us/new-york.html" target="_blank">Hotels</a> | 
+                    <a href="https://www.google.com/flights?hl=en#flt=/m/04jpl.NYC.2025-10-01*" target="_blank">Flights</a>
+                </td>
+            </tr>
+            <tr>
+                <td>London</td>
+                <td>€110</td>
+                <td>—</td>
+                <td>
+                    <a href="https://www.booking.com/city/gb/london.html" target="_blank">Hotels</a>
+                </td>
+            </tr>
+            <tr>
+                <td>Sydney</td>
+                <td>€130</td>
+                <td>€700</td>
+                <td>
+                    <a href="https://www.booking.com/city/au/sydney.html" target="_blank">Hotels</a> | 
+                    <a href="https://www.google.com/flights?hl=en#flt=/m/04jpl.SYD.2025-10-01*" target="_blank">Flights</a>
+                </td>
+            </tr>
+            <tr>
+                <td>Cape Town</td>
+                <td>€90</td>
+                <td>€600</td>
+                <td>
+                    <a href="https://www.booking.com/city/za/cape-town.html" target="_blank">Hotels</a> | 
+                    <a href="https://www.google.com/flights?hl=en#flt=/m/04jpl.CPT.2025-10-01*" target="_blank">Flights</a>
+                </td>
+            </tr>
+            <tr>
+                <td>Rome</td>
+                <td>€100</td>
+                <td>€120</td>
+                <td>
+                    <a href="https://www.booking.com/city/it/rome.html" target="_blank">Hotels</a> | 
+                    <a href="https://www.google.com/flights?hl=en#flt=/m/04jpl.ROM.2025-10-01*" target="_blank">Flights</a>
+                </td>
+            </tr>
+            <tr>
+                <td>Dubai</td>
+                <td>€160</td>
+                <td>€350</td>
+                <td>
+                    <a href="https://www.booking.com/city/ae/dubai.html" target="_blank">Hotels</a> | 
+                    <a href="https://www.google.com/flights?hl=en#flt=/m/04jpl.DXB.2025-10-01*" target="_blank">Flights</a>
+                </td>
+            </tr>
+        </table>
+    </main>
+    <footer>
+        &copy; 2025 Travel Explorer. All rights reserved. | <a href="privacy.html">Privacy Policy</a>
+    </footer>
+</body>
+</html>

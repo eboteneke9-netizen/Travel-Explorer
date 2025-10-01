@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Wishlist - Travel Explorer</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Your saved destinations and hotels on Travel Explorer.">
+    <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f30d.png">
+    <style>
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            color: #fff; 
+            background: url('https://images.unsplash.com/photo-1506744038136-46273834b3fb?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+            background-size: cover;
+        }
+        header { background: #2196f3; color: #fff; padding: 1.5em 0 1em 0; text-align: center; }
+        nav { margin-top: 1em; }
+        nav a { color: #fff; text-decoration: none; margin: 0 0.7em; font-weight: 500; font-size: 1.1em; transition: color 0.2s; padding: 0.2em 0.7em; border-radius: 4px; }
+        nav a.active, nav a[aria-current="page"] { background: #fff176; color: #2196f3; box-shadow: 0 2px 8px rgba(33,150,243,0.10); }
+        nav a:hover { color: #ffd600; background: #fff; }
+        main { 
+            max-width: 700px; 
+            margin: 2em auto; 
+            /* background removed */
+            border-radius: 10px; 
+            box-shadow: none; 
+            padding: 2em; 
+        }
+        h1, h2 { color: #ffd600; text-shadow: 1px 2px 8px #222; }
+        .wishlist-item {
+            background: rgba(34,34,34,0.45);
+            margin-bottom: 1.5em;
+            padding: 1.2em 1.5em;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(33,150,243,0.08);
+        }
+        .wishlist-item a { color: #ffd600; text-decoration: underline; }
+        footer { background: #222; color: #fff; padding: 1.5em 0; text-align: center; margin-top: 2em; font-size: 1em; }
+        footer a { color: #ffd600; }
+        main, footer, nav a { text-shadow: 1px 2px 8px #222; }
+        @media (max-width: 800px) {
+            main { padding: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Travel Explorer</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+            <a href="wishlist.html" class="active" aria-current="page">Wishlist</a>
+            <a href="price-comparison.html">Price Comparison</a>
+            <a href="testimonials.html">Testimonials</a>
+            <a href="blog.html">Blog</a>
+            <a href="contact.html">Contact</a>
+            <a href="privacy.html">Privacy</a>
+        </nav>
+    </header>
+    <main>
+        <h1>Your Wishlist</h1>
+        <div id="wishlist-items">
+            <!-- Wishlist items will be dynamically inserted here -->
+        </div>
+        <p id="empty-wishlist" style="color:#fff176;">Your wishlist is empty. Start adding your favorite destinations and hotels!</p>
+    </main>
+    <footer>
+        &copy; 2025 Travel Explorer. All rights reserved. | <a href="privacy.html">Privacy Policy</a>
+    </footer>
+    <script>
+    // Example: Load wishlist items from localStorage (if your site uses this feature)
+    document.addEventListener('DOMContentLoaded', function() {
+        var wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+        var container = document.getElementById('wishlist-items');
+        var emptyMsg = document.getElementById('empty-wishlist');
+        if (wishlist.length > 0) {
+            emptyMsg.style.display = 'none';
+            wishlist.forEach(function(item) {
+                var div = document.createElement('div');
+                div.className = 'wishlist-item';
+                div.innerHTML = `<strong>${item.name}</strong><br><a href="${item.url}" target="_blank">View</a>`;
+                container.appendChild(div);
+            });
+        }
+    });
+    </script>
+</body>
+</html>

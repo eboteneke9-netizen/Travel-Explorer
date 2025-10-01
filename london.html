@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>London - Travel Explorer</title>
+    <style>
+        body { margin: 0; font-family: 'Segoe UI', Arial, sans-serif; background: url('https://images.unsplash.com/photo-1465101178521-c1a9136a3b99?auto=format&fit=crop&w=1200&q=80') center/cover no-repeat; color: #fff; min-height: 100vh; }
+        .overlay { background: rgba(33, 33, 33, 0.7); min-height: 100vh; padding: 0; }
+        .content { max-width: 600px; margin: 0 auto; padding: 4em 2em; text-align: center; }
+        h1 { font-size: 2.5em; margin-bottom: 0.5em; }
+        p { font-size: 1.2em; }
+        a { color: #ffd600; text-decoration: underline; }
+        a:hover { color: #fff176; }
+    </style>
+    <script>
+    function validateBookingForm(event) {
+        event.preventDefault();
+        const form = event.target;
+        let valid = true;
+        let msg = '';
+        const name = form.name.value.trim();
+        const email = form.email.value.trim();
+        const date = form.date.value;
+        const travelers = form.travelers.value;
+        if (!name) { valid = false; msg += 'Name is required.\n'; }
+        if (!email || !/^\S+@\S+\.\S+$/.test(email)) { valid = false; msg += 'Valid email is required.\n'; }
+        if (!date) { valid = false; msg += 'Date is required.\n'; }
+        if (!travelers || travelers < 1) { valid = false; msg += 'Number of travelers must be at least 1.\n'; }
+        if (!valid) {
+            alert(msg);
+            return false;
+        }
+        // Show feedback
+        form.querySelector('button[type="submit"]').disabled = true;
+        form.querySelector('button[type="submit"]').textContent = 'Booking...';
+        form.submit();
+    }
+    </script>
+</head>
+<body>
+    <div class="overlay">
+        <div class="content">
+            <h1>Welcome to London</h1>
+            <p>Historic city with modern charm. Explore Big Ben, the Thames, and vibrant neighborhoods.</p>
+
+            <!-- Search Filters for Flights and Hotels -->
+            <div style="margin:2em auto 2em auto;max-width:600px;background:#fff;color:#222;padding:1.5em 1em 1em 1em;border-radius:10px;box-shadow:0 2px 8px rgba(33,150,243,0.10);">
+                <h2 style="margin-top:0;display:flex;align-items:center;gap:0.5em;"><span aria-hidden="true" style="font-size:1.2em;">🔎</span> Find Flights & Hotels</h2>
+                <form action="https://www.google.com/flights" method="get" target="_blank" style="margin-bottom:1.5em;">
+                    <label for="flight-from">From:</label>
+                    <input type="text" id="flight-from" name="origin" placeholder="City or Airport" required style="margin:0 0.5em 1em 0.5em;padding:0.5em;border-radius:4px;border:1px solid #bbb;">
+                    <label for="flight-to">To:</label>
+                    <input type="text" id="flight-to" name="destination" value="London" required style="margin:0 0.5em 1em 0.5em;padding:0.5em;border-radius:4px;border:1px solid #bbb;">
+                    <label for="flight-date">Date:</label>
+                    <input type="date" id="flight-date" name="date" required style="margin:0 0.5em 1em 0.5em;padding:0.5em;border-radius:4px;border:1px solid #bbb;">
+                    <button type="submit" style="background:#2196f3;color:#fff;border:none;padding:0.5em 1.5em;border-radius:4px;font-size:1em;font-weight:bold;cursor:pointer;">Search Flights</button>
+                </form>
+                <form action="https://www.booking.com/searchresults.html" method="get" target="_blank">
+                    <input type="hidden" name="ss" value="London">
+                    <label for="hotel-checkin">Check-in:</label>
+                    <input type="date" id="hotel-checkin" name="checkin_monthday" required style="margin:0 0.5em 1em 0.5em;padding:0.5em;border-radius:4px;border:1px solid #bbb;">
+                    <label for="hotel-checkout">Check-out:</label>
+                    <input type="date" id="hotel-checkout" name="checkout_monthday" required style="margin:0 0.5em 1em 0.5em;padding:0.5em;border-radius:4px;border:1px solid #bbb;">
+                    <label for="hotel-adults">Adults:</label>
+                    <input type="number" id="hotel-adults" name="group_adults" min="1" value="2" required style="margin:0 0.5em 1em 0.5em;padding:0.5em;border-radius:4px;border:1px solid #bbb;">
+                    <button type="submit" style="background:#ffd600;color:#222;border:none;padding:0.5em 1.5em;border-radius:4px;font-size:1em;font-weight:bold;cursor:pointer;">Search Hotels</button>
+                </form>
+            </div>
+            <form class="booking-form" action="https://formspree.io/f/mwkgrwqg" method="POST">
+                <h2>Book Your Trip to London</h2>
+                <input type="hidden" name="destination" value="London">
+                <input type="hidden" name="_redirect" value="thankyou.html">
+                <input type="text" name="name" placeholder="Your Name" required style="width:90%;padding:0.7em;margin:0.5em 0;border-radius:4px;border:1px solid #bbb;">
+                <input type="email" name="email" placeholder="Your Email" required style="width:90%;padding:0.7em;margin:0.5em 0;border-radius:4px;border:1px solid #bbb;">
+                <input type="date" name="date" required style="width:90%;padding:0.7em;margin:0.5em 0;border-radius:4px;border:1px solid #bbb;">
+                <input type="number" name="travelers" min="1" placeholder="Number of Travelers" required style="width:90%;padding:0.7em;margin:0.5em 0;border-radius:4px;border:1px solid #bbb;">
+                <button type="submit" style="background:#ffd600;color:#222;border:none;padding:0.7em 2em;border-radius:4px;font-size:1em;font-weight:bold;cursor:pointer;transition:background 0.2s;">Book Now</button>
+            </form>
+            <!-- Payment Buttons -->
+            <div style="margin:1.5em 0 2em 0;display:flex;justify-content:center;gap:1.5em;">
+                <button style="background:#fff;border:2px solid #2196f3;border-radius:6px;padding:0.7em 2em;display:flex;align-items:center;gap:0.7em;font-size:1.1em;cursor:pointer;box-shadow:0 2px 8px rgba(33,150,243,0.08);">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/0/04/Mastercard-logo.png" alt="MasterCard" style="height:24px;width:auto;vertical-align:middle;"> Pay with MasterCard
+                </button>
+                <button style="background:#fff;border:2px solid #2196f3;border-radius:6px;padding:0.7em 2em;display:flex;align-items:center;gap:0.7em;font-size:1.1em;cursor:pointer;box-shadow:0 2px 8px rgba(33,150,243,0.08);">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/4/41/Visa_Logo.png" alt="Visa" style="height:24px;width:auto;vertical-align:middle;"> Pay with Visa
+                </button>
+            </div>
+            </form>
+            <script>
+            document.querySelector('.booking-form').onsubmit = validateBookingForm;
+            </script>
+            </form>
+            <a href="index.html">Back to Home</a>
+            <div style="margin-top:2em;">
+                <h2>Find Hotels in London</h2>
+                <form action="https://www.booking.com/searchresults.html" method="get" target="_blank" style="background:#fff; color:#222; border-radius:8px; padding:1em; max-width:400px; margin:1em auto; box-shadow:0 2px 8px rgba(33,150,243,0.10);">
+                    <input type="hidden" name="ss" value="London">
+                    <label for="checkin" style="display:block;margin-bottom:0.5em;">Check-in:</label>
+                    <input type="date" id="checkin" name="checkin_monthday" required style="width:90%;padding:0.5em;margin-bottom:1em;border-radius:4px;border:1px solid #bbb;">
+                    <label for="checkout" style="display:block;margin-bottom:0.5em;">Check-out:</label>
+                    <input type="date" id="checkout" name="checkout_monthday" required style="width:90%;padding:0.5em;margin-bottom:1em;border-radius:4px;border:1px solid #bbb;">
+                    <label for="group_adults" style="display:block;margin-bottom:0.5em;">Adults:</label>
+                    <input type="number" id="group_adults" name="group_adults" min="1" value="2" required style="width:90%;padding:0.5em;margin-bottom:1em;border-radius:4px;border:1px solid #bbb;">
+                    <button type="submit" style="background:#2196f3;color:#fff;border:none;padding:0.7em 2em;border-radius:4px;font-size:1em;font-weight:bold;cursor:pointer;transition:background 0.2s;">Search Hotels</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

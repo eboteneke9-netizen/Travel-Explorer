@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Thank You - Booking Received</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Thank you for your booking with Travel Explorer.">
+    <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/gh/twitter/twemoji@14.0.2/assets/72x72/1f30d.png">
+    <style>
+        body { 
+            margin: 0; 
+            font-family: 'Segoe UI', Arial, sans-serif; 
+            color: #fff; 
+            background: url('https://images.unsplash.com/photo-1465156799763-2c087c332922?auto=format&fit=crop&w=1500&q=80') no-repeat center center fixed;
+            background-size: cover;
+        }
+        main { 
+            max-width: 500px; 
+            margin: 5em auto 2em auto; 
+            background: rgba(34,34,34,0.55); 
+            border-radius: 10px; 
+            padding: 2em; 
+            text-align: center;
+        }
+        h1 { color: #ffd600; text-shadow: 1px 2px 8px #222; }
+        p { font-size: 1.15em; }
+        .contact-info { margin-top: 2em; color: #ffd600; }
+        .contact-info a { color: #ffd600; text-decoration: underline; }
+        @media (max-width: 600px) {
+            main { padding: 1em; }
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Thank You!</h1>
+        <p>Your booking has been received.<br>
+        We will contact you soon using the email or phone number you provided.</p>
+        <div class="contact-info">
+            <p>If you have any questions, please <a href="contact.html">contact us</a>.<br>
+            You can also reply to your confirmation email for direct assistance.</p>
+        </div>
+        <!-- modify this form HTML and place wherever you want your form -->
+<form
+  action="https://formspree.io/f/xzzjrqwk"
+  method="POST"
+>
+  <label>
+    <input type="email" name="email">
+  </label>
+  <label>
+    Your message:
+    <textarea name="message"></textarea>
+  </label>
+  <!-- your other form fields go here -->
+  <button type="submit">Send</button>
+</form>
+    </main>
+    <script>
+        // After booking is processed
+        window.location.href = "thankyou.html";
+    </script>
+</body>
+</html>
